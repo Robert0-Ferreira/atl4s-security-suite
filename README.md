@@ -32,8 +32,8 @@ O princípio da suíte não é gerar mais dados, e sim dados **melhores**: cada 
 | | Módulo | O que faz | Versão | Visibilidade |
 |:--:|:--|:--|:--:|:--:|
 | <img src="assets/mod-dns.png" width="46"> | **[ATL4SDNS](atl4sdns)** · *DNS Recon Framework* | Enumera subdomínios, resolve registros DNS e identifica hosts vivos. Monta a **superfície inicial de ativos** da organização. | `1.2` | 🟢 Público |
-| <img src="assets/mod-app.png" width="46"> | **[ATL4SAPP](atl4sapp)** · *App Discovery* | Sobre os hosts do DNS, descobre URLs, parâmetros, APIs, Swagger/OpenAPI, GraphQL, arquivos JS e faz fingerprint de **tecnologias**. | `1.2` | 🔒 Privado |
-| <img src="assets/mod-vuln.png" width="46"> | **[ATL4SVULN](atl4svuln)** · *Vulnerability Intelligence* | Consome os artefatos do DNS/APP, **descobre, correlaciona e prioriza** vulnerabilidades. Separa `CONFIRMED` de `SUSPECTED` e cruza CISA KEV + EPSS. | `1.1.0` | 🔒 Privado |
+| <img src="assets/mod-app.png" width="46"> | **[ATL4SAPP](atl4sapp)** · *App Discovery* | Sobre os hosts do DNS, descobre URLs, parâmetros, APIs, Swagger/OpenAPI, GraphQL, arquivos JS e faz fingerprint de **tecnologias**. | `1.2` | 🟢 Público |
+| <img src="assets/mod-vuln.png" width="46"> | **[ATL4SVULN](atl4svuln)** · *Vulnerability Intelligence* | Consome os artefatos do DNS/APP, **descobre, correlaciona e prioriza** vulnerabilidades. Separa `CONFIRMED` de `SUSPECTED` e cruza CISA KEV + EPSS. | `1.1.0` | 🟢 Público |
 | <img src="assets/mod-report.png" width="46"> | **ATL4SREPORT** · *Reporting* | Consolidação e relatórios executivos da suíte. | *roadmap* | — |
 
 </div>
