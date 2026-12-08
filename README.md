@@ -61,10 +61,10 @@ Cada etapa escreve seus artefatos dentro do **mesmo projeto**, e o módulo segui
 
 ## Instalação
 
-Cada módulo é independente e instala da mesma forma. Clone este repositório com os submódulos e instale o que precisar:
+Cada módulo é independente e instala da mesma forma. Clone este repositório — os três módulos já vêm dentro dele — e instale o que precisar:
 
 ```bash
-git clone --recurse-submodules https://github.com/Robert0-Ferreira/atl4s-security-suite
+git clone https://github.com/Robert0-Ferreira/atl4s-security-suite
 cd atl4s-security-suite
 
 # instale os módulos na ordem da esteira
@@ -77,8 +77,6 @@ atl4sdns  --check
 atl4sapp  --check
 atl4svuln --check
 ```
-
-> Já clonou sem os submódulos? Rode `git submodule update --init --recursive`.
 
 ### Fluxo típico de uma avaliação
 
@@ -94,17 +92,13 @@ atl4svuln --project ./eng/acme --profile normal --html   # 3. priorizar vulnerab
 
 ```
 atl4s-security-suite/
-├── atl4sdns/     → submódulo · Atlas DNS Recon Framework
-├── atl4sapp/     → submódulo · Atlas App Discovery
-├── atl4svuln/    → submódulo · Atlas Vulnerability Intelligence
+├── atl4sdns/     → Atlas DNS Recon Framework
+├── atl4sapp/     → Atlas App Discovery
+├── atl4svuln/    → Atlas Vulnerability Intelligence
 └── assets/       → identidade visual da marca
 ```
 
-Os módulos aparecem como **submódulos Git**: cada pasta aponta para o repositório oficial do módulo, versionado de forma independente. Para atualizar as referências ao último commit de cada um:
-
-```bash
-git submodule update --remote --merge
-```
+Os módulos ficam como **diretórios do próprio repositório** — navegáveis e versionados aqui, tudo em um lugar só. Cada módulo também existe como repositório independente (`Robert0-Ferreira/atl4sdns`, `atl4sapp`, `atl4svuln`) para instalação e `--self-update` avulsos.
 
 ---
 
