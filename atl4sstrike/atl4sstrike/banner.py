@@ -1,27 +1,54 @@
-"""Identidade visual Atlas — mesmo globo, paleta ofensiva (laranja/magenta)."""
+"""Banner da Atlas Security Suite — globo + wordmark ATL4S + linha do escudo
++ tag do módulo. Mesmo banner dos demais módulos; a cor do módulo vem de
+ATL4S_COLOR (STRIKE = laranja, default 208). Cores desligam fora de TTY,
+sob --no-color ou ATL4S_NO_ANIM=1.
+"""
 
 from __future__ import annotations
 
+import os
 import sys
 
 from .version import __version__
 
-ORANGE = "\033[38;5;208m"
-MAGENTA = "\033[38;5;198m"
-DIM = "\033[2m"
-RESET = "\033[0m"
+# STRIKE = laranja (módulo ofensivo). Sobrescreva com ATL4S_COLOR.
+DEFAULT_COLOR = 208
+MODULE_TAG = "ATL4SSTRIKE"
 
-GLOBE = r"""
-        {o}.-=-.{r}
-      {o}/ {m}.--.{o} \{r}     {o}ATL4S{m}STRIKE{r}
-     {o}| {m}(() )){o} |{r}    {d}validação ofensiva controlada{r}
-      {o}\ `--' /{r}     {d}suíte ATL4S · módulo 4 (ofensivo){r}
-        {o}`-=-'{r}      {d}v{ver}{r}
-"""
+ART = r'''                 .-"""""-.
+               .'    :    '.
+              /   .--+--.   \
+             |   /   :   \   |
+             |--+----O----+--|
+             |   \   :   /   |
+              \   '--+--'   /
+               '.    :    .'
+                 '-.....-'
+
+   █████╗ ████████╗██╗      ██╗  ██╗███████╗
+  ██╔══██╗╚══██╔══╝██║      ██║  ██║██╔════╝
+  ███████║   ██║   ██║      ███████║███████╗
+  ██╔══██║   ██║   ██║      ╚════██║╚════██║
+  ██║  ██║   ██║   ███████╗      ██║███████║
+  ╚═╝  ╚═╝   ╚═╝   ╚══════╝      ╚═╝╚══════╝
+
+               SECURITY SUITE
+
+           ◉──────🛡──────◉
+
+            A T L 4 S S T R I K E
+            Offensive Validation'''
 
 
 def banner(no_color: bool = False) -> str:
-    if no_color or not sys.stdout.isatty():
-        return (f"ATL4SSTRIKE v{__version__} — validação ofensiva controlada "
-                f"(suíte ATL4S, módulo 4)\n")
-    return GLOBE.format(o=ORANGE, m=MAGENTA, d=DIM, r=RESET, ver=__version__)
+    color = os.environ.get("ATL4S_COLOR", str(DEFAULT_COLOR))
+    use_color = (not no_color) and sys.stdout.isatty() and \
+        os.environ.get("ATL4S_NO_ANIM") != "1"
+    suite_plain = f"  Atlas Security Suite · {MODULE_TAG}  v{__version__}"
+    if not use_color:
+        return f"{ART}\n\n{suite_plain}\n"
+    c = f"\033[38;5;{color}m"
+    dim, grey, reset = "\033[2m", "\033[38;5;245m", "\033[0m"
+    suite = (f"{dim}  Atlas Security Suite · {MODULE_TAG}{reset}  "
+             f"{grey}v{__version__}{reset}")
+    return f"{c}{ART}{reset}\n\n{suite}\n"
