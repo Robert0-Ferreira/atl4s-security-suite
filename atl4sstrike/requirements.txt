@@ -1,0 +1,6 @@
+# ATL4SSTRIKE não requer pacotes Python externos (apenas a biblioteca padrão).
+#
+# Ferramentas externas OPCIONAIS, usadas se presentes no PATH:
+#   sqlmap        -> SQLi ENGINE (modo confirmação)
+#   gitleaks      -> SECRET VALIDATION ENGINE (consumo de saída)
+#   trufflehog    -> SECRET VALIDATION ENGINE (consumo de saída)

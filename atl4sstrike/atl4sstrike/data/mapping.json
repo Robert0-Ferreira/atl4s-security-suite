@@ -1,0 +1,85 @@
+{
+  "_comment": "Tabela de mapeamento classe de escalada -> próximo passo manual. SINALIZAÇÃO, não receita. Aponta termo de busca no Metasploit e referência pública da técnica. NÃO contém payload pronto para disparo.",
+  "version": "map@v1",
+  "classes": {
+    "ssti": {
+      "escalation_class": "SSTI -> RCE",
+      "tooling": "metasploit",
+      "msf_search": "search ssti",
+      "msf_category": "exploit/multi/http",
+      "technique_ref": "Server-Side Template Injection (classe SSTI->RCE)",
+      "operator_note": "propriedade provada via marcador aritmético benigno; escalada a RCE conduzida manualmente no engine específico"
+    },
+    "sqli": {
+      "escalation_class": "SQLi -> extração de dados",
+      "tooling": "sqlmap",
+      "msf_search": "search type:auxiliary sql",
+      "technique_ref": "SQL Injection (OWASP A03)",
+      "operator_note": "injeção confirmada pelo SQLMap em modo confirmação; extração conduzida manualmente"
+    },
+    "lfi": {
+      "escalation_class": "LFI -> leitura arbitrária / possível RCE",
+      "tooling": "manual",
+      "msf_search": "search lfi",
+      "technique_ref": "Local File Inclusion -> log poisoning / wrapper RCE",
+      "operator_note": "leitura confirmada com alvo benigno; escalonamento manual"
+    },
+    "path_traversal": {
+      "escalation_class": "Path Traversal -> leitura arbitrária",
+      "tooling": "manual",
+      "technique_ref": "Path Traversal (OWASP)",
+      "operator_note": "traversal confirmado com alvo benigno"
+    },
+    "ssrf": {
+      "escalation_class": "SSRF -> acesso a recurso interno",
+      "tooling": "manual",
+      "msf_search": "search ssrf",
+      "technique_ref": "SSRF -> metadata/serviços internos",
+      "operator_note": "callback OOB confirmado; pivot interno conduzido manualmente dentro do escopo"
+    },
+    "open_redirect": {
+      "escalation_class": "Open Redirect -> phishing / cadeia de auth",
+      "tooling": "manual",
+      "technique_ref": "Unvalidated Redirects and Forwards (OWASP)",
+      "operator_note": "redirect para host controlado confirmado"
+    },
+    "jwt": {
+      "escalation_class": "JWT -> forja de token / bypass",
+      "tooling": "jwt_tool",
+      "technique_ref": "alg=none / weak HMAC secret",
+      "operator_note": "fraqueza confirmada offline; forja de token com privilégio conduzida manualmente"
+    },
+    "session": {
+      "escalation_class": "Cookie inseguro -> sequestro/fixação",
+      "tooling": "manual",
+      "technique_ref": "Session Management (OWASP ASVS V3)",
+      "operator_note": "atributos inseguros observados"
+    },
+    "authorization": {
+      "escalation_class": "IDOR/Authz bypass -> acesso indevido",
+      "tooling": "manual",
+      "technique_ref": "Broken Object Level Authorization (OWASP API1)",
+      "operator_note": "acesso cruzado provado entre identidades de teste controladas"
+    },
+    "upload": {
+      "escalation_class": "Upload abusável -> possível execução",
+      "tooling": "manual",
+      "msf_search": "search upload",
+      "technique_ref": "Unrestricted File Upload -> webshell",
+      "operator_note": "bypass de tipo + arquivo servido provados com arquivo benigno; execução validada manualmente"
+    },
+    "secret_validation": {
+      "escalation_class": "Segredo exposto -> acesso autenticado",
+      "tooling": "manual",
+      "technique_ref": "Hardcoded/leaked credentials",
+      "operator_note": "segredo classificado; uso conduzido manualmente dentro do escopo"
+    },
+    "tech_aware": {
+      "escalation_class": "Serviço exposto -> depende do stack",
+      "tooling": "metasploit",
+      "msf_search": "search spring OR grafana OR jenkins",
+      "technique_ref": "Misconfiguration / endpoints de gestão expostos",
+      "operator_note": "exposição confirmada; coleta/execução conduzida manualmente"
+    }
+  }
+}

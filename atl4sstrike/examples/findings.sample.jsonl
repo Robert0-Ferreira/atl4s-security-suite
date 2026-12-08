@@ -1,0 +1,5 @@
+{"id": "VULN-0001", "app": "127.0.0.1:8077", "category": "ssti", "url": "http://127.0.0.1:8077/ssti?q=test", "param": "q", "method": "GET", "severity": "high", "status": "suspected", "evidence_hint": "entrada refletida no corpo"}
+{"id": "VULN-0002", "app": "127.0.0.1:8077", "category": "open_redirect", "url": "http://127.0.0.1:8077/redirect?q=home", "param": "q", "method": "GET", "severity": "low", "status": "suspected", "evidence_hint": "parametro usado em Location"}
+{"id": "VULN-0003", "app": "127.0.0.1:8077", "category": "session", "url": "http://127.0.0.1:8077/", "method": "GET", "severity": "medium", "status": "suspected", "evidence_hint": "cookie sem flags"}
+{"id": "VULN-0004", "app": "127.0.0.1:8077", "category": "ssti", "url": "http://127.0.0.1:8077/ssti?q=test", "param": "q", "method": "GET", "severity": "high", "status": "suspected", "evidence_hint": "duplicado p/ dedup"}
+{"id": "VULN-0005", "app": "127.0.0.1:8077", "category": "lfi", "url": "http://127.0.0.1:8077/ssti?q=x", "param": "q", "method": "GET", "severity": "high", "status": "suspected", "evidence_hint": "sem leitura real -> falso positivo esperado"}

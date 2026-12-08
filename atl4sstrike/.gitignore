@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+# workspaces e artefatos de execução
+*/evidence/
+*/handoff/
+*/poc/
+*/reports/
+exploit-log.jsonl
+engagement.local.json

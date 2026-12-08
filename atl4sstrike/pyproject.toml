@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atl4sstrike"
+version = "1.0.0"
+description = "Validação ofensiva controlada — módulo 4 da suíte ATL4S"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary / uso autorizado" }
+authors = [{ name = "ATL4S" }]
+keywords = ["pentest", "red-team", "vulnerability-validation", "atl4s"]
+
+[project.scripts]
+atl4sstrike = "atl4sstrike.cli:main"
+
+[tool.setuptools]
+packages = ["atl4sstrike", "atl4sstrike.engines", "atl4sstrike.callback"]
+
+[tool.setuptools.package-data]
+atl4sstrike = ["data/*.json"]

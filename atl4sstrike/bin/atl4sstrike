@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Lançador local (sem instalação): roda o módulo a partir da raiz do repo.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYTHONPATH="${HERE}:${PYTHONPATH:-}"
+exec python3 -m atl4sstrike "$@"
