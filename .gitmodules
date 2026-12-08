@@ -1,9 +1,0 @@
-[submodule "atl4sdns"]
-	path = atl4sdns
-	url = https://github.com/Robert0-Ferreira/atl4sdns
-[submodule "atl4sapp"]
-	path = atl4sapp
-	url = https://github.com/Robert0-Ferreira/atl4sapp
-[submodule "atl4svuln"]
-	path = atl4svuln
-	url = https://github.com/Robert0-Ferreira/atl4svuln
