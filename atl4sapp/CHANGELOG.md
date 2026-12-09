@@ -1,5 +1,41 @@
 # Changelog
 
+## v1.6.0 — HTTP e HTTPS testados separadamente + informações da página no mapa
+- **HTTP e HTTPS sempre sondados** (`PROBE_BOTH_SCHEMES=1`, padrão): o httpx roda com `-nf` e o fallback curl testa os dois esquemas, mesmo quando o alvo veio com `http://` ou `https://`. Resolve o caso em que o HTTPS leva a um site diferente do HTTP. `live-urls.txt` passa a ter os dois, então o crawling cobre ambos.
+- **Mapa do site (HTML)**: HTTP e HTTPS da mesma URL agora ficam no mesmo nó, com selos por esquema (`HTTPS 200`, `HTTP 301 → https`, `—` quando não visto). Detecta e destaca **divergências** (um esquema responde e o outro não, redirecionamento para outro host, títulos ou tamanhos muito diferentes) com `⚠`.
+- **Informações da página**: título, servidor, tecnologias, tamanho, content-type, redirecionamento, tempo, IP e CDN (do httpx do pipeline; `--verify` usa httpx `-nfs` ou curl). Painel de detalhes, **screenshots do GoWitness no painel** (📷), Lista em tabela, novos filtros (HTTP+HTTPS, Só HTTPS, Só HTTP, Divergentes, Inacessíveis, Sem validar, Com screenshot), cartões-resumo, busca também por título/tecnologia e **exportação CSV**.
+- `--verify*`/botões “Validar” testam também o esquema oposto (`SITEMAP_CHECK_BOTH=1`).
+
+## v1.5.0 — projeto compartilhado com o ATL4SDNS
+- **Mesmo projeto, em sequência**: o ATL4SAPP lê o `all-alive.txt` que o ATL4SDNS grava na raiz do projeto (ou `inputs/all-alive.txt`) e os dois usam as mesmas pastas (`inputs/`, `config/`, `history/`, `reports/`). Atalho: `atl4sdns --then-app` roda o DNS e em seguida o ATL4SAPP.
+- **`inputs/exclude.txt` respeitado**: `host.exato.com` e `*.dominio.com` (mesma sintaxe do ATL4SDNS) viram regras de exclusão — hosts excluídos saem da lista de alvos e das URLs do mapa/relatórios.
+- **Marcador `atl4s.project` unificado** (`PROJECT_SCHEMA=`, `PROJECT_NAME=`, `PROJECT_CREATED=`, `PROJECT_CREATED_BY=`): projetos criados pelo ATL4SAPP agora abrem no ATL4SDNS sem avisos; o formato antigo (`schema=`, `name=`…) continua sendo lido.
+
+## v1.4.2 — banner no formato oficial da suíte (igual ao ATL4SVULN)
+- Banner idêntico ao do ATL4SVULN: orbe + logo ATL4S + `SECURITY SUITE` + linha do escudo + tag do módulo (`A T L 4 S A P P · App Discovery Framework`) + linha `Atlas Security Suite · ATL4SAPP vX`. Cor do módulo violeta (`ATL4S_COLOR`, padrão 141).
+- Impresso em sequência: **sem limpar a tela e sem fixar no topo** (acabou o espaço vazio). Animação de planeta removida; `--animation` apenas revela o banner linha a linha.
+
+## v1.4.1 — banner padronizado e sem animação
+- A animação do planeta agora é **opcional**: por padrão só aparece o banner estático; use `--animation` para ligar (`--no-animation` continua aceito).
+- Banner refeito como um bloco único, **centralizado em 47 colunas** (planeta, wordmark ATL4S, tag do módulo, versão e slogan alinhados no mesmo eixo); removido o emoji de escudo (largura ambígua que desalinhava) e o texto agora é só de largura simples.
+- Planeta do banner agora é um globo gerado por fórmula (21x9, simétrico), no lugar do contorno ASCII irregular; `planet.txt` próprio em `~/.atl4s/templates` continua tendo prioridade. Linha da versão encurtada para a largura do logo.
+- O banner só é fixado no topo quando o terminal tem altura suficiente (banner + 10 linhas).
+
+## v1.4 — validação de acesso no mapa do site
+- Botões **✓ Validar novas / ✓ Validar todas / ✓ Validar este ramo / ✓ (por URL)** e opção "validar após adicionar" no diálogo de adicionar URL. Selos **● acessível** (verde) e **✕ inacessível** (vermelho) por URL e somados por pasta/host.
+- Critério: *acessível* = HTTP 2xx/3xx/401/403/405 (o servidor respondeu); *inacessível* = sem resposta, 404/410, 5xx e demais. Sem seguir redirecionamentos, só URLs dentro do escopo, timeout `SITEMAP_CHECK_TIMEOUT` (padrão 10 s), 8 em paralelo.
+- A página precisa do servidor local (`atl4sapp sitemap -u HOST --serve`) para validar, pois navegadores bloqueiam a leitura do status HTTP em arquivos locais (CORS). Em modo arquivo, o botão mostra o comando equivalente.
+- CLI: `atl4sapp sitemap -u HOST --verify URL [--verify URL…] | --verify-new | --verify-all`.
+- **Arquivos atualizados a cada validação**: `sitemap/checks.tsv` (histórico: URL, código, data, nota), `sitemap/sitemap-alive.txt`, `sitemap-dead.txt`, `sitemap-unchecked.txt`, e `processed/live-urls.txt` (+ acessíveis, − inacessíveis). `sitemap-urls.txt` continua com todas as URLs. Novas chaves: `SITEMAP_CHECK_TIMEOUT`, `SITEMAP_CHECK_MAX`.
+
+## v1.3 — mapa HTML do site
+- **Mapa do site por domínio/subdomínio** em `apps/<app>/sitemap/index.html`: todas as URLs e diretórios encontrados, em três visões — **Pastas** (árvore), **Organograma** (host → diretórios → páginas) e **Lista** — com busca, filtros (API, JS, GraphQL, Swagger, Arquivos, Params, Novas, Manuais), painel de detalhes e destaque de URLs novas.
+- **Atualização ao vivo**: durante a descoberta o mapa é regravado a cada `SITEMAP_INTERVAL` s (padrão 5) e a página se atualiza sozinha (abre direto por `file://`, sem servidor). Status: *em andamento* / *concluído* / *interrompido* (Ctrl+C).
+- **Editável**: adicionar URLs (só dentro do escopo), remover URL ou pasta inteira, notas, desfazer (Ctrl+Z), restaurar removidas, exportar/importar edições. As edições ficam em `sitemap-edits.tsv` (`ADD`/`DEL`/`TREE`/`NOTE`) e são reaplicadas em toda execução; o que você adiciona nunca é apagado pela ferramenta.
+- Também por CLI: `atl4sapp sitemap [-u HOST] --add URL [--note TXT] | --remove URL | --remove-tree PREFIXO`, e `--serve` abre um servidor local (127.0.0.1, token + cookie) que salva as edições direto no projeto.
+- Novos: `--no-sitemap`, `--sitemap-interval`, chaves `ENABLE_SITEMAP`, `SITEMAP_LIVE`, `SITEMAP_INTERVAL`, `SITEMAP_MAX_URLS`; `reports/sitemap/index.html` (índice de todos os apps); `processed/sitemap-urls.txt` (lista final = descobertas − removidas + adicionadas); bloco `sitemap` em `summary.json`.
+- Segurança: dados entram na página só via `textContent`; links apenas http/https; CSP restritiva com hash SHA-256 do script; edições validadas e filtradas pelo escopo; sem `eval`.
+
 ## v1.2 — identidade visual da suíte
 **Novo**
 - Banner atualizado: abaixo do planeta, bloco **ATL4S** (ANSI Shadow) + `SECURITY SUITE` + linha de escudo `◉──────🛡──────◉` + tag do módulo (**A T L 4 S A P P · App Discovery Framework**).

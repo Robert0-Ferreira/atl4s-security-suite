@@ -18,7 +18,7 @@
 [[ -n "${_ATL4SDNS_CONFIG:-}" ]] && return 0
 _ATL4SDNS_CONFIG=1
 
-readonly ATL4SDNS_VERSION="1.2"
+readonly ATL4SDNS_VERSION="1.4"
 readonly ATL4S_PROJECT_SCHEMA=1
 
 PROFILES=(light normal aggressive deep)
@@ -33,7 +33,7 @@ _reg str  RESOLVERS_URL UPDATE_SOURCE DEFAULT_PROFILE SORT_BUFFER BULK_RESOLVE \
           PROJECT_NAME PROJECT_CREATED PROJECT_CREATED_BY
 _reg int  PROJECT_SCHEMA THREADS_HTTPX THREADS_DNSX RATE_DNS RATE_HTTP TOOL_TIMEOUT \
           PERMUTATION_LIMIT PERMUTATION_SEEDS_MAX JOBS BULK_RESOLVE_MIN NICE_LEVEL HEARTBEAT
-_reg bool DNSX_WILDCARD_FILTER CARRY_FORWARD PARALLEL ANIMATION PD_DISABLE_UPDATE_CHECK
+_reg bool DNSX_WILDCARD_FILTER CARRY_FORWARD PARALLEL ANIMATION PD_DISABLE_UPDATE_CHECK PROBE_BOTH_SCHEMES
 for _t in "${TOOLS[@]}"; do
     _reg params "${_t^^}_PARAMS"
     _reg int "TIMEOUT_${_t^^}"
@@ -84,7 +84,8 @@ set_defaults() {
     DNSX_WILDCARD_FILTER=true
     CARRY_FORWARD=true
     PARALLEL=true
-    ANIMATION=true
+    ANIMATION=false
+    PROBE_BOTH_SCHEMES=true      # sonda HTTP e HTTPS de cada host (httpx -nf), não só o primeiro que responder
     PD_DISABLE_UPDATE_CHECK=true
 
     SUBFINDER_PARAMS="-silent"
@@ -134,6 +135,8 @@ parse_conf_file() {
         line=${line#"${line%%[![:space:]]*}"}
         if [[ -z $line || $line == \#* ]]; then continue; fi
 
+        # marcador criado por versões antigas do ATL4SAPP (schema= name= created= tool=): equivalente, sem aviso
+        if [[ $scope == marker && $line =~ ^(schema|name|created|tool)= ]]; then continue; fi
         if [[ ! $line =~ $re_kv ]]; then
             warn "$file:$lineno: linha ignorada (use CHAVE=valor)"
             continue
