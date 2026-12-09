@@ -32,8 +32,8 @@ O princípio da suíte não é gerar mais dados, e sim dados **melhores**: cada 
 
 | | Módulo | O que faz | Versão | Visibilidade |
 |:--:|:--|:--|:--:|:--:|
-| <img src="assets/mod-dns.png" width="46"> | **[ATL4SDNS](atl4sdns)** · *DNS Recon Framework* | Enumera subdomínios, resolve registros DNS e identifica hosts vivos em **HTTP e HTTPS**. Monta a **superfície inicial de ativos** da organização. | `1.5` | 🟢 Público |
-| <img src="assets/mod-app.png" width="46"> | **[ATL4SAPP](atl4sapp)** · *App Discovery* | Sobre os hosts do DNS, descobre URLs, parâmetros, APIs, Swagger/OpenAPI, GraphQL, arquivos JS faz fingerprint de **tecnologias** e gera um **mapa HTML** por host (HTTP × HTTPS lado a lado, divergências, tamanho, screenshots). | `1.9.0` | 🟢 Público |
+| <img src="assets/mod-dns.png" width="46"> | **[ATL4SDNS](atl4sdns)** · *DNS Recon Framework* | Enumera subdomínios, resolve registros DNS e identifica hosts vivos em **HTTP e HTTPS**. Monta a **superfície inicial de ativos** da organização. | `1.6` | 🟢 Público |
+| <img src="assets/mod-app.png" width="46"> | **[ATL4SAPP](atl4sapp)** · *App Discovery* | Sobre os hosts do DNS, descobre URLs, parâmetros, APIs, Swagger/OpenAPI, GraphQL, arquivos JS faz fingerprint de **tecnologias** e gera um **mapa HTML** por host (HTTP × HTTPS lado a lado, divergências, tamanho, screenshots). | `1.10.0` | 🟢 Público |
 | <img src="assets/mod-vuln.png" width="46"> | **[ATL4SVULN](atl4svuln)** · *Vulnerability Intelligence* | Consome os artefatos do DNS/APP, **descobre, correlaciona e prioriza** vulnerabilidades. Separa `CONFIRMED` de `SUSPECTED` e cruza CISA KEV + EPSS. | `1.1.0` | 🟢 Público |
 | <img src="assets/mod-strike.png" width="46"> | **[ATL4SSTRIKE](atl4sstrike)** · *Offensive Validation* | Consome os achados do VULN e **prova** o que é explorável, de forma **não destrutiva** (marcadores benignos). Promove `SUSPECTED`→`CONFIRMED` com **Evidence Score** e gera handoff para exploração manual. | `1.0` | 🟢 Público |
 | <img src="assets/mod-report.png" width="46"> | **ATL4SREPORT** · *Reporting* | Consolidação e relatórios executivos da suíte. | *roadmap* | — |
